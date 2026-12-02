@@ -1,0 +1,7 @@
+services:
+  ocr:
+    image: jbarlow83/ocrmypdf:v16.10.4
+    entrypoint: ["sleep", "infinity"]
+    volumes:
+      - ./inbox:/inbox
+      - ./out:/out
