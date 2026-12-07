@@ -5,3 +5,17 @@ services:
     volumes:
       - ./inbox:/inbox
       - ./out:/out
+
+  extractor:
+    image: python:3.12-slim
+    command: ["python", "/app/extract.py"]
+    volumes:
+      - ./extract.py:/app/extract.py:ro
+      - ./out:/out
+    environment:
+      LLM_BASE_URL: http://82.70.89.66:4000/v1
+      LLM_API_KEY: sk-EviYblx37ybTYqJabvAd0S
+      LLM_MODEL: invoice-extract
+    depends_on:
+      - ocr
+    restart: unless-stopped
